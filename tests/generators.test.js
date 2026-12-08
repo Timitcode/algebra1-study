@@ -80,6 +80,23 @@ for (const chapter of CHAPTERS) {
   }
 }
 
+test('section ids belong to their chapter and are unique', () => {
+  // Catches a section filed under the wrong chapter or repeated across chapters.
+  // (Section keys must be quoted strings: an unquoted 6.10 is the number 6.1.
+  // ESLint's no-dupe-keys rule reports that collision inside one file.)
+  const seen = new Set();
+  for (const chapter of CHAPTERS)
+    for (const id of Object.keys(chapter.sec)) {
+      assert.match(
+        id,
+        new RegExp(`^${chapter.id}\\.\\d+$`),
+        `section ${id} is in chapter ${chapter.id}`,
+      );
+      assert.ok(!seen.has(id), `section ${id} appears twice`);
+      seen.add(id);
+    }
+});
+
 test('every chapter section has at least one regular and one word-problem generator', () => {
   for (const chapter of CHAPTERS)
     for (const [id, s] of Object.entries(chapter.sec)) {

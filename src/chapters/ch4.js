@@ -2280,49 +2280,49 @@ function s7_word_fee() {
 
 /* ============ sections ============ */
 const SEC = {
-  4.1: {
+  '4.1': {
     name: 'Writing Equations in Slope-Intercept Form',
     skills: 'From a graph, a slope and a point, or two points; linear models',
     color: 'var(--s1)',
     gens: [s1_graph, s1_slopePt, s1_twoPts],
     word: [s1_word],
   },
-  4.2: {
+  '4.2': {
     name: 'Writing Equations in Point-Slope Form',
     skills: 'Point-slope form from a point, two points or a graph; rewriting; f(a) and f(c)',
     color: 'var(--s2)',
     gens: [s2_ps, s2_twoPts, s2_graph, s2_toSI, s2_fvals],
     word: [s2_word],
   },
-  4.3: {
+  '4.3': {
     name: 'Parallel & Perpendicular Lines',
     skills: 'Identify by slopes, write equations through a point, perpendicular slope puzzles',
     color: 'var(--s3)',
     gens: [s3_identify, s3_parThru, s3_perpThru, s3_challenge],
     word: [s3_word_map],
   },
-  4.4: {
+  '4.4': {
     name: 'Scatter Plots & Lines of Fit',
     skills: 'Positive, negative and no correlation; writing and interpreting a line of fit',
     color: 'var(--s4)',
     gens: [s4_corr, s4_fitEq],
     word: [s4_word_corr, s4_word_fit],
   },
-  4.5: {
+  '4.5': {
     name: 'Analyzing Lines of Fit',
     skills: 'Residuals, correlation coefficient, line of best fit, interpolation, causation',
     color: 'var(--s5)',
     gens: [s5_residual, s5_resPlot, s5_r, s5_interExtra],
     word: [s5_word_cause, s5_word_bestFit],
   },
-  4.6: {
+  '4.6': {
     name: 'Arithmetic Sequences',
     skills: 'Common difference, next terms, nth term equations, sequences as functions',
     color: 'var(--s6)',
     gens: [s6_next, s6_nth, s6_isArith, s6_graph, s6_findN],
     word: [s6_word],
   },
-  4.7: {
+  '4.7': {
     name: 'Piecewise Functions',
     skills:
       'Evaluate and write piecewise functions, step functions, greatest and least integer functions',

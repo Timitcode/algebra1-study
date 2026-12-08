@@ -1289,49 +1289,49 @@ function s57_word() {
 }
 
 export default {
-  5.1: {
+  '5.1': {
     name: 'Solving Systems by Graphing',
     skills: 'Check solutions, read and graph systems, real-life systems',
     color: 'var(--s1)',
     gens: [s51_check, s51_graph, s51_solve],
     word: [s51_word],
   },
-  5.2: {
+  '5.2': {
     name: 'Solving Systems by Substitution',
     skills: 'Substitute an expression, solve, real-life problems',
     color: 'var(--s2)',
     gens: [s52_solve, s52_setup],
     word: [s52_word],
   },
-  5.3: {
+  '5.3': {
     name: 'Solving Systems by Elimination',
     skills: 'Add, subtract or multiply to eliminate a variable',
     color: 'var(--s3)',
     gens: [s53_solve, s53_step],
     word: [s53_word],
   },
-  5.4: {
+  '5.4': {
     name: 'Solving Special Systems',
     skills: 'One, none or infinitely many solutions',
     color: 'var(--s4)',
     gens: [s54_count, s54_graph, s54_solve],
     word: [s54_word],
   },
-  5.5: {
+  '5.5': {
     name: 'Solving Equations by Graphing',
     skills: 'f(x) = g(x) by graphing, absolute value equations',
     color: 'var(--s5)',
     gens: [s55_linear, s55_abs],
     word: [s55_word],
   },
-  5.6: {
+  '5.6': {
     name: 'Linear Inequalities in Two Variables',
     skills: 'Check solutions, dashed vs. solid, shading, real-life constraints',
     color: 'var(--s6)',
     gens: [s56_check, s56_fromGraph, s56_toGraph],
     word: [s56_word],
   },
-  5.7: {
+  '5.7': {
     name: 'Systems of Linear Inequalities',
     skills: 'Overlapping regions, write systems from graphs, real-life systems',
     color: 'var(--s7)',

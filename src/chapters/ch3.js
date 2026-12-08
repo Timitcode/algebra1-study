@@ -2400,14 +2400,14 @@ function s8_word_bounce() {
   };
 }
 const SEC = {
-  3.1: {
+  '3.1': {
     name: 'Functions',
     skills: 'Relations, vertical line test, domain and range, independent and dependent variables',
     color: 'var(--s1)',
     gens: [c_relations, c_vlt, c_domainRange, s1_pairsDR],
     word: [s1_word_vars, s1_word_domain],
   },
-  3.2: {
+  '3.2': {
     name: 'Characteristics of Functions',
     skills:
       'Intercepts, maximum and minimum, increasing and decreasing, positive and negative, end behavior',
@@ -2415,28 +2415,28 @@ const SEC = {
     gens: [c_intercepts, c_maxmin, c_incdec, s2_posneg, s2_endBehavior],
     word: [s2_word_flight],
   },
-  3.3: {
+  '3.3': {
     name: 'Linear Functions',
     skills: 'Linear or nonlinear from tables and equations, discrete and continuous domains',
     color: 'var(--s3)',
     gens: [s3_tableLinear, s3_eqLinear, s3_discreteGraph],
     word: [s3_word_discrete, s3_word_pattern],
   },
-  3.4: {
+  '3.4': {
     name: 'Function Notation',
     skills: 'Evaluate f(a), solve f(x) = k, read graphs and tables, interpret f(a) = b',
     color: 'var(--s4)',
     gens: [n_eval, n_readGraph, n_solveGraph, n_solveAlg, n_table, n_subst],
     word: [n_interpret, s4_word_rule],
   },
-  3.5: {
+  '3.5': {
     name: 'Standard Form',
     skills: 'Intercepts of Ax + By = C, horizontal and vertical lines, rewriting equations',
     color: 'var(--s5)',
     gens: [s5_intercepts, s5_graphMatch, s5_hv, s5_toSlope],
     word: [s5_word_budget],
   },
-  3.6: {
+  '3.6': {
     name: 'Slope-Intercept Form',
     skills:
       'Slope, y-intercept, y = mx + b from graphs and tables, parallel and perpendicular lines',
@@ -2444,14 +2444,14 @@ const SEC = {
     gens: [l_slopeGraph, l_yintGraph, l_eqGraph, l_slope2pts, l_table, l_parallel],
     word: [l_word],
   },
-  3.7: {
+  '3.7': {
     name: 'Transformations of Linear Functions',
     skills: 'Translations, reflections, stretches and shrinks',
     color: 'var(--s7)',
     gens: [s7_describe, s7_graph, s7_rule],
     word: [s7_word],
   },
-  3.8: {
+  '3.8': {
     name: 'Graphing Absolute Value Functions',
     skills: 'Vertex, g(x) = a|x − h| + k, transformations of |x|, domain and range',
     color: 'var(--s8)',

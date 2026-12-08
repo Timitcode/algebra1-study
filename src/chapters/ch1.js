@@ -1129,35 +1129,35 @@ function s15_word() {
 }
 
 export default {
-  1.1: {
+  '1.1': {
     name: 'Solving Simple Equations',
     skills: 'One-step equations with addition, subtraction, multiplication and division',
     color: 'var(--s1)',
     gens: [s11_addsub, s11_muldiv, s11_frac, s11_prop],
     word: [s11_word],
   },
-  1.2: {
+  '1.2': {
     name: 'Solving Multi-Step Equations',
     skills: 'Two-step equations, like terms, the distributive property',
     color: 'var(--s2)',
     gens: [s12_twoStep, s12_combine, s12_dist],
     word: [s12_word],
   },
-  1.3: {
+  '1.3': {
     name: 'Variables on Both Sides',
     skills: 'Collect x-terms, no solution, infinitely many solutions',
     color: 'var(--s3)',
     gens: [s13_solve, s13_dist, s13_special],
     word: [s13_word],
   },
-  1.4: {
+  '1.4': {
     name: 'Absolute Value Equations',
     skills: 'Two cases, isolating |…|, no solution, extraneous solutions',
     color: 'var(--s4)',
     gens: [s14_basic, s14_isolate, s14_linear, s14_extr, s14_two],
     word: [s14_word],
   },
-  1.5: {
+  '1.5': {
     name: 'Rewriting Equations & Formulas',
     skills: 'Solve for y, rewrite formulas, use formulas',
     color: 'var(--s5)',

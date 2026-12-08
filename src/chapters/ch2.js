@@ -1143,42 +1143,42 @@ function s26_word() {
 }
 
 export default {
-  2.1: {
+  '2.1': {
     name: 'Writing & Graphing Inequalities',
     skills: 'Translate words, graph on a number line, check solutions',
     color: 'var(--s1)',
     gens: [s21_write, s21_graph, s21_fromGraph, s21_check],
     word: [s21_word],
   },
-  2.2: {
+  '2.2': {
     name: 'Solving with Addition or Subtraction',
     skills: 'Solve and graph one-step inequalities',
     color: 'var(--s2)',
     gens: [s22_solve, s22_graph],
     word: [s22_word],
   },
-  2.3: {
+  '2.3': {
     name: 'Solving with Multiplication or Division',
     skills: 'Reverse the symbol for negatives; solve and graph',
     color: 'var(--s3)',
     gens: [s23_solve, s23_graph],
     word: [s23_word],
   },
-  2.4: {
+  '2.4': {
     name: 'Solving Multi-Step Inequalities',
     skills: 'Distribute, variables on both sides, all real numbers or no solution',
     color: 'var(--s4)',
     gens: [s24_solve, s24_special],
     word: [s24_word],
   },
-  2.5: {
+  '2.5': {
     name: 'Solving Compound Inequalities',
     skills: '“And” and “or”, solve and graph',
     color: 'var(--s5)',
     gens: [s25_fromGraph, s25_solveAnd, s25_solveOr, s25_graph],
     word: [s25_word],
   },
-  2.6: {
+  '2.6': {
     name: 'Absolute Value Inequalities',
     skills: 'Less than → “and”, greater than → “or”, special cases',
     color: 'var(--s6)',
