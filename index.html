@@ -1,139 +1,224 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Algebra 1 Study</title>
-  <meta name="description" content="Mr. Zhao's Algebra 1 practice game: equations, inequalities, linear functions and systems, with new questions every round.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="src/styles/main.css">
-</head>
-<body>
-<div class="wrap">
-  <header class="brand">
-    <div class="logo" aria-hidden="true">f(x)</div>
-    <div>
-      <div class="brand-name">Algebra 1 Study</div>
-      <div class="brand-sub">Mr. Zhao · Chapters 1–5</div>
-    </div>
-  </header>
-
-  <!-- START -->
-  <section id="start">
-    <div class="hero">
-      <div>
-        <p class="eyebrow">Quiz game · new questions every round</p>
-        <h1>Pick a chapter. <span class="mark">Beat the clock.</span></h1>
-        <p class="lede">Practice for every section of Chapters 1–5: equations, inequalities, linear functions and systems. Study one chapter, mix them, or run the final exam review. New numbers every round, word problems in every set, and a full breakdown at the end.</p>
-      </div>
-      <figure class="hero-graph panel">
-        <div id="heroGraph"></div>
-        <figcaption><span class="mono" id="heroRead">x = 4.0, y = 3.40</span><span>line of fit <i>y</i> = 0.6<i>x</i> + 1</span></figcaption>
-      </figure>
-    </div>
-
-    <form id="setup" novalidate>
-      <fieldset>
-        <legend>1. Choose a chapter</legend>
-        <div class="chap-grid" id="chapGrid"></div>
-      </fieldset>
-      <fieldset>
-        <legend>2. Choose a mode</legend>
-        <div class="modes">
-          <label class="mode"><input type="radio" name="mode" id="m-practice" value="practice" checked><span class="mode-name">Practice</span><span class="mode-desc">Find out right away whether each answer is correct, with a worked explanation and the graph marked up.</span></label>
-          <label class="mode"><input type="radio" name="mode" id="m-quiz" value="quiz"><span class="mode-name">Quiz</span><span class="mode-desc">No feedback until the end. After the last question you see your time, accuracy and every explanation.</span></label>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Algebra 1 Study</title>
+    <meta
+      name="description"
+      content="Mr. Zhao's Algebra 1 practice game: equations, inequalities, linear functions and systems, with new questions every round."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/styles/main.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="brand">
+        <div class="logo" aria-hidden="true">f(x)</div>
+        <div>
+          <div class="brand-name">Algebra 1 Study</div>
+          <div class="brand-sub">Mr. Zhao · Chapters 1–5</div>
         </div>
-      </fieldset>
-      <fieldset>
-        <legend>3. Pick sections</legend>
-        <div class="sec-tools"><button type="button" class="link" id="selAll">Select all</button><button type="button" class="link" id="selNone">Clear</button></div>
-        <div class="sec-grid" id="secGrid"></div>
-      </fieldset>
-      <div class="opts">
-        <fieldset>
-          <legend>4. Number of questions</legend>
-          <div class="seg">
-            <label><input type="radio" name="count" id="c5" value="5"><span>5</span></label>
-            <label><input type="radio" name="count" id="c10" value="10" checked><span>10</span></label>
-            <label><input type="radio" name="count" id="c15" value="15"><span>15</span></label>
-            <label><input type="radio" name="count" id="c20" value="20"><span>20</span></label>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>5. Time per question</legend>
-          <div class="seg">
-            <label><input type="radio" name="limit" id="l15" value="15"><span>15s</span></label>
-            <label><input type="radio" name="limit" id="l30" value="30"><span>30s</span></label>
-            <label><input type="radio" name="limit" id="l60" value="60" checked><span>60s</span></label>
-            <label><input type="radio" name="limit" id="l0" value="0"><span>Off</span></label>
-          </div>
-        </fieldset>
-      </div>
-      <div class="go">
-        <button class="btn big" type="submit" id="startBtn">Start <span class="kbd">Enter</span></button>
-        <span class="hint" id="setupMsg" role="alert"></span>
-        <span class="best" id="bestLine"></span>
-      </div>
-      <p class="best">Every set includes word problems: 2 in a 5-question set, 3 in 10, 5 in 15 and 6 in 20. Scoring is 100 points per correct answer plus up to 50 for speed. Use keys 1–4 to answer and Enter to continue.</p>
-    </form>
-  </section>
+      </header>
 
-  <!-- QUIZ -->
-  <section id="quiz" hidden>
-    <div class="bar panel">
-      <span class="chip" id="qTopic"></span>
-      <span class="wtag" id="qWord" hidden>Word problem</span>
-      <span class="count" id="qCount"></span>
-      <div class="progress" aria-hidden="true"><span id="qProg"></span></div>
-      <div class="stat"><span class="lab" id="qScoreLab">Score</span><span class="num" id="qScore">0</span><span class="pop" id="pop"></span></div>
-      <div class="stat"><span class="lab">Total time</span><span class="num" id="qClock">0:00</span></div>
-      <div class="timer" id="timer" aria-label="Time left for this question"><svg viewBox="0 0 44 44"><circle class="t-bg" cx="22" cy="22" r="18"/><circle class="t-fg" id="tRing" cx="22" cy="22" r="18"/></svg><span id="tNum">30</span></div>
-    </div>
-    <div class="stage">
-      <div class="panel visual" id="visual"></div>
-      <div class="qa">
-        <div class="prompt" id="prompt"></div>
-        <div class="choices" id="choices"></div>
-        <div class="feedback" id="feedback" hidden aria-live="polite"></div>
-        <div class="qa-foot">
-          <button class="btn" type="button" id="nextBtn" hidden>Next question <span class="kbd">Enter</span></button>
-          <button class="link" type="button" id="quitBtn">Quit round</button>
+      <!-- START -->
+      <section id="start">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">Quiz game · new questions every round</p>
+            <h1>Pick a chapter. <span class="mark">Beat the clock.</span></h1>
+            <p class="lede">
+              Practice for every section of Chapters 1–5: equations, inequalities, linear functions
+              and systems. Study one chapter, mix them, or run the final exam review. New numbers
+              every round, word problems in every set, and a full breakdown at the end.
+            </p>
+          </div>
+          <figure class="hero-graph panel">
+            <div id="heroGraph"></div>
+            <figcaption>
+              <span class="mono" id="heroRead">x = 4.0, y = 3.40</span
+              ><span>line of fit <i>y</i> = 0.6<i>x</i> + 1</span>
+            </figcaption>
+          </figure>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- END -->
-  <section id="end" hidden>
-    <div class="result-head">
-      <div>
-        <p class="eyebrow" id="rMode">Round complete</p>
-        <h1 id="rTitle">Strong work</h1>
-        <p class="summary" id="rSummary"></p>
-        <p id="rSub"></p>
-      </div>
-      <div class="bigscore"><span class="lab">Final score</span><span id="rScore">0</span><span id="rBest"></span></div>
-    </div>
-    <div class="stats">
-      <div class="tile panel"><span class="lab">Questions</span><span class="val" id="sQ">0</span><span class="sub" id="sQsub"></span></div>
-      <div class="tile panel"><span class="lab">Accuracy</span><span class="val" id="sAcc">0%</span><span class="sub" id="sAccSub"></span></div>
-      <div class="tile panel"><span class="lab">Total time</span><span class="val" id="sTotal">0:00</span><span class="sub">start to finish</span></div>
-      <div class="tile panel"><span class="lab">Average answer</span><span class="val" id="sAvg">0.0s</span><span class="sub" id="sAvgSub">per question</span></div>
-    </div>
-    <div class="end-grid">
-      <div class="breakdown panel"><h3>By section</h3><div id="rTopics" style="display:grid;gap:14px"></div></div>
-      <div class="review"><h3 id="rRevTitle">Review your misses</h3><div id="rReview" style="display:grid;gap:12px"></div></div>
-    </div>
-    <div class="end-actions">
-      <button class="btn big" type="button" id="againBtn">Play again</button>
-      <button class="btn big ghost" type="button" id="setupBtn">Change settings</button>
-    </div>
-  </section>
-</div>
+        <form id="setup" novalidate>
+          <fieldset>
+            <legend>1. Choose a chapter</legend>
+            <div class="chap-grid" id="chapGrid"></div>
+          </fieldset>
+          <fieldset>
+            <legend>2. Choose a mode</legend>
+            <div class="modes">
+              <label class="mode"
+                ><input type="radio" name="mode" id="m-practice" value="practice" checked /><span
+                  class="mode-name"
+                  >Practice</span
+                ><span class="mode-desc"
+                  >Find out right away whether each answer is correct, with a worked explanation and
+                  the graph marked up.</span
+                ></label
+              >
+              <label class="mode"
+                ><input type="radio" name="mode" id="m-quiz" value="quiz" /><span class="mode-name"
+                  >Quiz</span
+                ><span class="mode-desc"
+                  >No feedback until the end. After the last question you see your time, accuracy
+                  and every explanation.</span
+                ></label
+              >
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>3. Pick sections</legend>
+            <div class="sec-tools">
+              <button type="button" class="link" id="selAll">Select all</button
+              ><button type="button" class="link" id="selNone">Clear</button>
+            </div>
+            <div class="sec-grid" id="secGrid"></div>
+          </fieldset>
+          <div class="opts">
+            <fieldset>
+              <legend>4. Number of questions</legend>
+              <div class="seg">
+                <label><input type="radio" name="count" id="c5" value="5" /><span>5</span></label>
+                <label
+                  ><input type="radio" name="count" id="c10" value="10" checked /><span
+                    >10</span
+                  ></label
+                >
+                <label
+                  ><input type="radio" name="count" id="c15" value="15" /><span>15</span></label
+                >
+                <label
+                  ><input type="radio" name="count" id="c20" value="20" /><span>20</span></label
+                >
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>5. Time per question</legend>
+              <div class="seg">
+                <label
+                  ><input type="radio" name="limit" id="l15" value="15" /><span>15s</span></label
+                >
+                <label
+                  ><input type="radio" name="limit" id="l30" value="30" /><span>30s</span></label
+                >
+                <label
+                  ><input type="radio" name="limit" id="l60" value="60" checked /><span
+                    >60s</span
+                  ></label
+                >
+                <label><input type="radio" name="limit" id="l0" value="0" /><span>Off</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="go">
+            <button class="btn big" type="submit" id="startBtn">
+              Start <span class="kbd">Enter</span>
+            </button>
+            <span class="hint" id="setupMsg" role="alert"></span>
+            <span class="best" id="bestLine"></span>
+          </div>
+          <p class="best">
+            Every set includes word problems: 2 in a 5-question set, 3 in 10, 5 in 15 and 6 in 20.
+            Scoring is 100 points per correct answer plus up to 50 for speed. Use keys 1–4 to answer
+            and Enter to continue.
+          </p>
+        </form>
+      </section>
 
-<script type="module" src="src/main.js"></script>
-</body>
+      <!-- QUIZ -->
+      <section id="quiz" hidden>
+        <div class="bar panel">
+          <span class="chip" id="qTopic"></span>
+          <span class="wtag" id="qWord" hidden>Word problem</span>
+          <span class="count" id="qCount"></span>
+          <div class="progress" aria-hidden="true"><span id="qProg"></span></div>
+          <div class="stat">
+            <span class="lab" id="qScoreLab">Score</span><span class="num" id="qScore">0</span
+            ><span class="pop" id="pop"></span>
+          </div>
+          <div class="stat">
+            <span class="lab">Total time</span><span class="num" id="qClock">0:00</span>
+          </div>
+          <div class="timer" id="timer" aria-label="Time left for this question">
+            <svg viewBox="0 0 44 44">
+              <circle class="t-bg" cx="22" cy="22" r="18" />
+              <circle class="t-fg" id="tRing" cx="22" cy="22" r="18" /></svg
+            ><span id="tNum">30</span>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="panel visual" id="visual"></div>
+          <div class="qa">
+            <div class="prompt" id="prompt"></div>
+            <div class="choices" id="choices"></div>
+            <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+            <div class="qa-foot">
+              <button class="btn" type="button" id="nextBtn" hidden>
+                Next question <span class="kbd">Enter</span>
+              </button>
+              <button class="link" type="button" id="quitBtn">Quit round</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- END -->
+      <section id="end" hidden>
+        <div class="result-head">
+          <div>
+            <p class="eyebrow" id="rMode">Round complete</p>
+            <h1 id="rTitle">Strong work</h1>
+            <p class="summary" id="rSummary"></p>
+            <p id="rSub"></p>
+          </div>
+          <div class="bigscore">
+            <span class="lab">Final score</span><span id="rScore">0</span><span id="rBest"></span>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="tile panel">
+            <span class="lab">Questions</span><span class="val" id="sQ">0</span
+            ><span class="sub" id="sQsub"></span>
+          </div>
+          <div class="tile panel">
+            <span class="lab">Accuracy</span><span class="val" id="sAcc">0%</span
+            ><span class="sub" id="sAccSub"></span>
+          </div>
+          <div class="tile panel">
+            <span class="lab">Total time</span><span class="val" id="sTotal">0:00</span
+            ><span class="sub">start to finish</span>
+          </div>
+          <div class="tile panel">
+            <span class="lab">Average answer</span><span class="val" id="sAvg">0.0s</span
+            ><span class="sub" id="sAvgSub">per question</span>
+          </div>
+        </div>
+        <div class="end-grid">
+          <div class="breakdown panel">
+            <h3>By section</h3>
+            <div id="rTopics" style="display: grid; gap: 14px"></div>
+          </div>
+          <div class="review">
+            <h3 id="rRevTitle">Review your misses</h3>
+            <div id="rReview" style="display: grid; gap: 12px"></div>
+          </div>
+        </div>
+        <div class="end-actions">
+          <button class="btn big" type="button" id="againBtn">Play again</button>
+          <button class="btn big ghost" type="button" id="setupBtn">Change settings</button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
 </html>
