@@ -1,0 +1,13 @@
+{
+  "name": "algebra1-study",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mr. Zhao's Algebra 1 practice game",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.js ."
+  }
+}
