@@ -6,7 +6,7 @@
 import { mk } from '../engine/choices.js';
 import { V, coefX, fracH, fx, linE, ptH, sn, stdH, yEq } from '../engine/format.js';
 import { gcd, isInt, lcm } from '../engine/math.js';
-import { R, nz, pick, shuffle } from '../engine/random.js';
+import { R, nz, pick, rand, shuffle } from '../engine/random.js';
 import { Gfn, Ghalf, Gpt, Gseg, graphSVG, niceCeil } from '../render/graph.js';
 
 const L = (a, b, v = 'x') => linE(a, 1, b, v);
@@ -410,7 +410,7 @@ const s51_word = () => sysWord('graph'),
 function s52_solve() {
   const x0 = nz(-6, 6),
     y0 = nz(-6, 6);
-  const solvedX = Math.random() < 0.3;
+  const solvedX = rand() < 0.3;
   let e1, sub, A, B, C, m, b, wrongOn1;
   if (!solvedX) {
     m = nz(-4, 4);
@@ -490,7 +490,7 @@ function elimSys() {
   } while (
     a1 * b2 - a2 * b1 === 0 ||
     Math.abs(b1) > 9 ||
-    (Math.abs(f) === 1 && Math.random() < 0.3 && false)
+    (Math.abs(f) === 1 && rand() < 0.3 && false)
   );
   const c1 = a1 * x0 + b1 * y0,
     c2 = a2 * x0 + b2 * y0;

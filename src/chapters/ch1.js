@@ -6,7 +6,7 @@
 import { mk } from '../engine/choices.js';
 import { MINUS, V, coefX, frHTML, fracH, linE, par, sn, stdH, yEq } from '../engine/format.js';
 import { isInt } from '../engine/math.js';
-import { R, nz, pick } from '../engine/random.js';
+import { R, nz, pick, rand } from '../engine/random.js';
 import { Gfn, Gpt, niceCeil } from '../render/graph.js';
 
 const L = (a, b, v = 'x') => linE(a, 1, b, v);
@@ -27,7 +27,7 @@ function s11_addsub() {
   const x = nz(-15, 20),
     a = nz(-12, 12),
     form = pick(['xa', 'ax']),
-    swap = Math.random() < 0.3;
+    swap = rand() < 0.3;
   const b = x + a;
   const lhs = form === 'xa' ? L(1, a) : `${sn(a)} + ${V('x')}`;
   const eq = swap ? bal(sn(b), lhs) : bal(lhs, sn(b));
@@ -272,7 +272,7 @@ function s11_word() {
 /* ---------- 1.2 Multi-Step Equations ---------- */
 function s12_twoStep() {
   const x = nz(-10, 10),
-    form = Math.random() < 0.75 ? 'ax' : 'xa';
+    form = rand() < 0.75 ? 'ax' : 'xa';
   let eq, m, ex;
   if (form === 'ax') {
     const a = pick([2, 3, 4, 5, 6, 7, -2, -3, -4, -5]),
@@ -331,7 +331,7 @@ function s12_dist() {
   do {
     a = pick([2, 3, 4, 5, -2, -3, -4]);
     b = nz(-8, 8);
-    c = Math.random() < 0.5 ? 0 : nz(-9, 9);
+    c = rand() < 0.5 ? 0 : nz(-9, 9);
     x = nz(-8, 8);
     d = a * (x + b) + c;
   } while (Math.abs(d) > 80);
@@ -394,7 +394,7 @@ const W12 = [
   },
   () => {
     const n = R(-20, 40),
-      ev = Math.random() < 0.4;
+      ev = rand() < 0.4;
     const k = ev ? 2 * Math.round(n / 2) : n;
     const S = ev ? 3 * k + 6 : 3 * k + 3;
     return {
@@ -622,7 +622,7 @@ function s13_word() {
 const ABS = (e) => `|${e}|`;
 function s14_basic() {
   const b = nz(-9, 9),
-    r = Math.random(),
+    r = rand(),
     c = r < 0.72 ? R(1, 10) : r < 0.86 ? 0 : -R(1, 8);
   const sols = c > 0 ? [-b - c, -b + c] : c === 0 ? [-b] : [];
   const m = mk(
@@ -666,7 +666,7 @@ function s14_isolate() {
     a = pick([2, 3, 4, 5, -2, -3]);
     b = nz(-8, 8);
     k = nz(-9, 9);
-    mm = Math.random() < 0.82 ? R(1, 8) : -R(1, 6);
+    mm = rand() < 0.82 ? R(1, 8) : -R(1, 6);
     c = a * mm + k;
   } while (Math.abs(c) > 60);
   const sols = mm > 0 ? [-b - mm, -b + mm] : [];

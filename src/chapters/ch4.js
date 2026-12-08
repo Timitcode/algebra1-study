@@ -23,7 +23,7 @@ import {
   yEq,
 } from '../engine/format.js';
 import { frac, isInt } from '../engine/math.js';
-import { R, nz, pick, shuffle } from '../engine/random.js';
+import { R, nz, pick, rand, shuffle } from '../engine/random.js';
 import { Gfn, Gpt, Gseg, Gtxt, lbl, niceCeil } from '../render/graph.js';
 
 /* ============ Chapter 4 helpers ============ */
@@ -107,14 +107,14 @@ function fitStats(pts) {
 }
 const gauss = () => {
   let u = 0;
-  while (!u) u = Math.random();
-  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random());
+  while (!u) u = rand();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rand());
 };
 function scatter(n, fn, sd, x0, x1, y0, y1) {
   const pts = [];
   const pad = (y1 - y0) * 0.03;
   for (let i = 0; i < n; i++) {
-    const x = x0 + ((x1 - x0) * (i + 0.5 + (Math.random() - 0.5) * 0.8)) / n;
+    const x = x0 + ((x1 - x0) * (i + 0.5 + (rand() - 0.5) * 0.8)) / n;
     let y = fn(x) + gauss() * sd;
     y = Math.max(y0 + pad, Math.min(y1 - pad, y));
     pts.push([Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
@@ -736,7 +736,7 @@ function s3_identify() {
   const stdIdx = R(0, 2);
   const lines = order.map((k, i) => {
     const [p, q] = frac(sl[k][0], sl[k][1]);
-    return { n: p, d: q, b: bs[i], k, std: i === stdIdx || Math.random() < 0.25 };
+    return { n: p, d: q, b: bs[i], k, std: i === stdIdx || rand() < 0.25 };
   });
   const txt = lines.map((L) => lineH(L.n, L.d, L.b, L.std));
   const pos = [order.indexOf(0), order.indexOf(1)].sort((a, b) => a - b);
@@ -919,7 +919,7 @@ function corrPts(t, n = 13) {
     st,
     g = 0;
   do {
-    const sl = t === 'none' ? 0 : (t === 'pos' ? 1 : -1) * (0.6 + Math.random() * 0.3);
+    const sl = t === 'none' ? 0 : (t === 'pos' ? 1 : -1) * (0.6 + rand() * 0.3);
     pts = scatter(n, (x) => 5 + sl * (x - 5), t === 'none' ? 2.3 : 0.9, 0.4, 9.6, 0, 10);
     st = fitStats(pts);
     g++;
@@ -952,7 +952,7 @@ function s4_corr() {
   };
 }
 function s4_fitEq() {
-  const neg = Math.random() < 0.5;
+  const neg = rand() < 0.5;
   const [n, d] = pick([
     [1, 2],
     [2, 3],
@@ -1236,12 +1236,12 @@ function s5_residual() {
   };
 }
 function s5_resPlot() {
-  const good = Math.random() < 0.5;
+  const good = rand() < 0.5;
   let pts,
     trend = null;
   if (good) {
     do {
-      pts = [...Array(10)].map((_, i) => [i + 1, Math.round((Math.random() * 4 - 2) * 10) / 10]);
+      pts = [...Array(10)].map((_, i) => [i + 1, Math.round((rand() * 4 - 2) * 10) / 10]);
     } while (pts.filter((p) => p[1] > 0.2).length < 4 || pts.filter((p) => p[1] < -0.2).length < 4);
   } else {
     const k = pick(['U', 'arch', 'tilt']);
@@ -1253,7 +1253,7 @@ function s5_resPlot() {
           : (x) => 0.55 * (x - 5.5);
     pts = [...Array(10)].map((_, i) => [
       i + 1,
-      Math.round((trend(i + 1) + (Math.random() - 0.5) * 0.6) * 10) / 10,
+      Math.round((trend(i + 1) + (rand() - 0.5) * 0.6) * 10) / 10,
     ]);
   }
   const A = 'Yes. The residuals are spread out randomly above and below the x-axis.',
@@ -1287,7 +1287,7 @@ function s5_r() {
     g = 0;
   do {
     const a = Math.abs(target),
-      sd = a > 0.8 ? 0.7 + Math.random() * 0.6 : a > 0.3 ? 3 + Math.random() * 1.3 : 3;
+      sd = a > 0.8 ? 0.7 + rand() * 0.6 : a > 0.3 ? 3 + rand() * 1.3 : 3;
     pts = scatter(
       14,
       (x) => 5 + (target === 0 ? 0 : Math.sign(target) * 0.8) * (x - 5),
@@ -1348,7 +1348,7 @@ const IE = [
 ];
 function s5_interExtra() {
   const c = pick(IE),
-    inside = Math.random() < 0.5;
+    inside = rand() < 0.5;
   const x = inside
     ? R(c.lo + 1, c.hi - 1)
     : pick([R(c.hi + 3, c.hi + 15), Math.max(0, c.lo - R(1, Math.max(1, c.lo)))]);
@@ -1925,12 +1925,12 @@ function s7_eval() {
   } while (m1 * c + b1 === m2 * c + b2);
   const f1 = (x) => m1 * x + b1,
     f2 = (x) => m2 * x + b2,
-    lc = Math.random() < 0.5;
+    lc = rand() < 0.5;
   const rows = [
     [linE(m1, 1, b1), lc ? leH('x', c) : ltH('x', c)],
     [linE(m2, 1, b2), lc ? gtH('x', c) : geH('x', c)],
   ];
-  const k = Math.random() < 0.4 ? c : pick([c - R(1, 4), c + R(1, 4)]);
+  const k = rand() < 0.4 ? c : pick([c - R(1, 4), c + R(1, 4)]);
   const useLeft = k < c || (k === c && lc);
   const val = useLeft ? f1(k) : f2(k),
     other = useLeft ? f2(k) : f1(k);
@@ -1972,7 +1972,7 @@ function s7_graph() {
   );
   const f1 = (x) => m1 * x + b1,
     f2 = (x) => m2 * x + b2,
-    lc = Math.random() < 0.5;
+    lc = rand() < 0.5;
   const L = linE(m1, 1, b1),
     Rr = linE(m2, 1, b2);
   const cond = (l) => (l ? [leH('x', c), gtH('x', c)] : [ltH('x', c), geH('x', c)]);
@@ -2006,7 +2006,7 @@ function s7_step() {
     v0 = R(-6, 2);
     s = pick([1, 2, 3, -1, -2]);
     vals = [0, 1, 2, 3].map((i) => v0 + i * s);
-    cr = Math.random() < 0.5;
+    cr = rand() < 0.5;
   } while (vals.some((v) => Math.abs(v) > 6) || (a === -5 && w === 2 && v0 === -6 && s === 2));
   const xl = (i) => a + i * w,
     xr = (i) => a + (i + 1) * w;
@@ -2024,7 +2024,7 @@ function s7_step() {
   let m, prompt, explain;
   if (ask === 'value') {
     const j = R(1, 3),
-      bnd = Math.random() < 0.65,
+      bnd = rand() < 0.65,
       k = bnd ? xl(j) : xl(j) + w / 2;
     const val = bnd ? (cr ? vals[j - 1] : vals[j]) : vals[j],
       oth = bnd ? (cr ? vals[j] : vals[j - 1]) : vals[j - 1];
@@ -2062,10 +2062,10 @@ function s7_step() {
 function s7_floor() {
   const kind = pick(['floor', 'ceil']);
   const x =
-    Math.random() < 0.2
+    rand() < 0.2
       ? R(-5, 5)
       : Math.round((R(-5, 5) + pick([0.2, 0.3, 0.5, 0.6, 0.7, 0.8])) * 10) / 10;
-  const c = Math.random() < 0.4 ? nz(-3, 3) : 0;
+  const c = rand() < 0.4 ? nz(-3, 3) : 0;
   const br = kind === 'floor' ? ['⌊', '⌋'] : ['⌈', '⌉'];
   const name = kind === 'floor' ? 'greatest integer function' : 'least integer function',
     def =

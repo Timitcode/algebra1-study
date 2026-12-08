@@ -28,7 +28,7 @@ import {
   yEq,
 } from '../engine/format.js';
 import { evalP, gcd, isInt, lcm } from '../engine/math.js';
-import { R, nz, pick, shuffle, stdFromInts } from '../engine/random.js';
+import { R, nz, pick, rand, shuffle, stdFromInts } from '../engine/random.js';
 import { Gfn, Gpar, Gpt, Gseg, Gtxt, lbl, niceCeil } from '../render/graph.js';
 
 /* ============ CHARACTERISTICS ============ */
@@ -337,7 +337,7 @@ function c_relations() {
   const make = (isFn) => {
     const xs = shuffle([-4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]).slice(0, 4);
     const ys = xs.map(() => R(-5, 9));
-    if (isFn && Math.random() < 0.5) ys[1] = ys[0];
+    if (isFn && rand() < 0.5) ys[1] = ys[0];
     const pairs = xs.map((x, i) => [x, ys[i]]);
     let badX = null;
     if (!isFn) {
@@ -745,7 +745,7 @@ function l_parallel() {
 /* ============ NOTATION ============ */
 function n_eval() {
   let cs, k;
-  if (Math.random() < 0.5) {
+  if (rand() < 0.5) {
     cs = [nz(-5, 5), R(-9, 9)];
     k = nz(-5, 5);
   } else {
@@ -784,7 +784,7 @@ function n_readGraph() {
     a,
     v,
     win = [-7, 7, -7, 7];
-  if (Math.random() < 0.5) {
+  if (rand() < 0.5) {
     const xs = [
       -6,
       ...shuffle([-4, -3, -2, -1, 0, 1, 2, 3, 4])
@@ -1035,7 +1035,7 @@ function n_subst() {
     b = nz(-7, 7),
     def = `${fx()} = ${poly([mm, b])}`;
   let m, explain, arg, ans;
-  if (Math.random() < 0.6) {
+  if (rand() < 0.6) {
     const c = nz(-4, 4);
     arg = `${V('a')} ${c < 0 ? '−' : '+'} ${Math.abs(c)}`;
     ans = poly([mm, mm * c + b], 'a');
@@ -1076,7 +1076,7 @@ function n_subst() {
 function s1_pairsDR() {
   const xs = shuffle([-4, -3, -2, -1, 0, 1, 2, 3, 4, 5]).slice(0, R(4, 5));
   const ys = xs.map(() => R(-4, 8));
-  if (Math.random() < 0.6) ys[1] = ys[0];
+  if (rand() < 0.6) ys[1] = ys[0];
   const pairs = xs.map((x, i) => [x, ys[i]]);
   const ask = pick(['domain', 'range']);
   const mine = ask === 'domain' ? xs : ys,
@@ -1350,7 +1350,7 @@ function s2_word_flight() {
 
 /* ============ 3.3 Linear Functions ============ */
 function s3_tableLinear() {
-  const lin = Math.random() < 0.5;
+  const lin = rand() < 0.5;
   const x0 = R(-2, 1);
   const xs = [0, 1, 2, 3, 4].map((i) => x0 + i);
   let ys,
@@ -1359,7 +1359,7 @@ function s3_tableLinear() {
     mm = nz(-4, 4);
     const b = R(-5, 5);
     ys = xs.map((x) => mm * x + b);
-  } else if (Math.random() < 0.5) {
+  } else if (rand() < 0.5) {
     const c = R(-4, 3);
     ys = xs.map((x) => x * x + c);
   } else {
@@ -1432,7 +1432,7 @@ function s3_eqLinear() {
   };
 }
 function s3_discreteGraph() {
-  const disc = Math.random() < 0.5,
+  const disc = rand() < 0.5,
     mm = R(1, 3),
     b = R(0, 3),
     f = (x) => mm * x + b;
@@ -1586,7 +1586,7 @@ const PAT_N = [
   },
 ];
 function s3_word_pattern() {
-  const lin = Math.random() < 0.5;
+  const lin = rand() < 0.5;
   const c = lin ? pick(PAT_L) : pick(PAT_N);
   const s0 = c.start();
   const add = lin ? c.add() : 0;
@@ -1769,7 +1769,7 @@ function s5_graphMatch() {
 }
 function s5_hv() {
   const k = nz(-5, 5),
-    hor = Math.random() < 0.5;
+    hor = rand() < 0.5;
   const items = hor ? [Gfn(() => k)] : [Gseg(k, -8, k, 8)];
   const m = mk(
     hor ? `${V('y')} = ${sn(k)}` : `${V('x')} = ${sn(k)}`,
@@ -1799,7 +1799,7 @@ function s5_toSlope() {
     A = nz(-6, 6);
     B = nz(-4, 4);
     t = R(-5, 5);
-  } while (Math.abs(B) === 1 && Math.random() < 0.6);
+  } while (Math.abs(B) === 1 && rand() < 0.6);
   let a = A,
     b = B,
     c = B * t;
@@ -2017,7 +2017,7 @@ function s7_graph() {
     bb = R(-3, 3),
     f = (x) => mm * x + bb,
     k = nz(-4, 4);
-  const vert = Math.random() < 0.5;
+  const vert = rand() < 0.5;
   const g = vert ? (x) => f(x) + k : (x) => f(x - k);
   const add = (s0, n) => `${s0} ${n < 0 ? '−' : '+'} ${Math.abs(n)}`;
   const opts = [
@@ -2282,7 +2282,7 @@ function s8_graphEq() {
 function s8_describe() {
   const h = nz(-5, 5),
     k = nz(-5, 5),
-    refl = Math.random() < 0.35;
+    refl = rand() < 0.35;
   const hs = (n) => `${unitsW(n)} ${n > 0 ? 'right' : 'left'}`,
     vs = (n) => `${unitsW(n)} ${n > 0 ? 'up' : 'down'}`;
   const pre = refl ? 'Reflect in the x-axis, then translate ' : 'Translate ';
@@ -2312,7 +2312,7 @@ function s8_range() {
     k = nz(-4, 4);
   } while (h === k);
   const f = (x) => a * Math.abs(x - h) + k;
-  const ask = Math.random() < 0.7 ? 'range' : 'domain';
+  const ask = rand() < 0.7 ? 'range' : 'domain';
   const up = a > 0;
   let m, reveal, explain;
   if (ask === 'range') {

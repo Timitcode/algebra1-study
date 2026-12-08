@@ -6,7 +6,7 @@
 import { mk } from '../engine/choices.js';
 import { MINUS, V, coefX, frHTML, fracH, linE, polySub, sn } from '../engine/format.js';
 import { isInt } from '../engine/math.js';
-import { R, nz, pick, shuffle } from '../engine/random.js';
+import { R, nz, pick, rand, shuffle } from '../engine/random.js';
 import { nlineSVG } from '../render/numberLine.js';
 
 const L = (a, b, v = 'x') => linE(a, 1, b, v);
@@ -130,7 +130,7 @@ function s21_check() {
     b = nz(-9, 9);
     t = nz(-6, 6);
     o = pick(['<', '<=', '>', '>=']);
-  } while (Math.abs(a) === 1 && Math.random() < 0.5);
+  } while (Math.abs(a) === 1 && rand() < 0.5);
   const c = a * t + b,
     so = a > 0 ? o : FLIP[o];
   const good = [],
@@ -241,8 +241,8 @@ function s22_core() {
   const o = pick(['<', '<=', '>', '>=']),
     a = nz(-12, 12),
     b = nz(-12, 15),
-    swap = Math.random() < 0.3;
-  const lhs = Math.random() < 0.7 ? L(1, a) : `${sn(a)} + ${V('x')}`;
+    swap = rand() < 0.3;
+  const lhs = rand() < 0.7 ? L(1, a) : `${sn(a)} + ${V('x')}`;
   const shown = swap ? iH(sn(b), FLIP[o], lhs) : iH(lhs, o, b);
   const sol = b - a;
   return { o, a, b, sol, shown, swap, lhs };
@@ -685,7 +685,7 @@ function cmpPick() {
     a = nz(-7, 5);
     b = R(a + 2, a + 9);
   } while (b > 9);
-  return { a, b, ao: Math.random() < 0.5, bo: Math.random() < 0.5 };
+  return { a, b, ao: rand() < 0.5, bo: rand() < 0.5 };
 }
 function s25_fromGraph() {
   const { a, b, ao, bo } = cmpPick(),
