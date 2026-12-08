@@ -1,0 +1,58 @@
+# CI/CD: GitHub runs this file on its own computers ("runners").
+#
+#   On every push and pull request: install, lint, check formatting, test, build.
+#   On pushes to main only (and only if all of that passed): deploy to GitHub Pages.
+#
+# So a change can only go live if the tests pass.
+name: Check and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # adds a "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm # reuse downloaded packages between runs (needs package-lock.json)
+
+      # npm ci installs the exact versions recorded in package-lock.json,
+      # so CI uses the same tools you used locally.
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run build
+
+      # Hand the built site to the deploy job (main branch only).
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  deploy:
+    needs: check # only runs if every step above succeeded
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # allowed to publish to GitHub Pages
+      id-token: write # proves to Pages that this run is really from your repo
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

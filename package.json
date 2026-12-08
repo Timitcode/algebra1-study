@@ -5,7 +5,7 @@
   "description": "Mr. Zhao's Algebra 1 practice game",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "node scripts/serve.js .",
