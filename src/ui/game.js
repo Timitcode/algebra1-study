@@ -5,9 +5,10 @@ import { SEC, SEC_IDS } from '../chapters/index.js';
 import { R, shuffle } from '../engine/random.js';
 import { tableHTML } from '../render/table.js';
 import { renderVisual } from '../render/visual.js';
+import { renderClass, saveRound } from './classroom.js';
 import { $ } from './dom.js';
 import { startHero, stopHero } from './hero.js';
-import { bestKey, renderSecs } from './setup.js';
+import { bestKey, curChap, renderSecs } from './setup.js';
 import { store } from './storage.js';
 
 const CIRC = 113.1;
@@ -325,6 +326,13 @@ function finish() {
         })
         .join('')
     : `<div class="allgood panel">No misses this round. Try more questions, a shorter timer, or Quiz mode for a bigger challenge.</div>`;
+  saveRound({
+    chapter: curChap(),
+    questions: n,
+    limit: settings.limit,
+    correct,
+    score: game.score,
+  });
   game = null;
   show('end');
 }
@@ -369,6 +377,7 @@ export function initGame() {
   $('#setupBtn').addEventListener('click', () => {
     show('start');
     renderSecs();
+    renderClass();
     startHero();
   });
   document.addEventListener('keydown', (e) => {
