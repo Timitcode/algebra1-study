@@ -29,7 +29,7 @@ The `check` job runs the same commands you run locally:
 - run: npm run format:check
 - run: npm test
 - run: npm run build # copy the site into dist/
-- uses: actions/upload-pages-artifact@v3 # hand dist/ to the deploy job (main only)
+- uses: actions/upload-pages-artifact@v5 # hand dist/ to the deploy job (main only)
 ```
 
 The `deploy` job has `needs: check`, so **it only runs if every check passed**,
@@ -84,7 +84,7 @@ can't merge red code by accident.
   `fonts.googleapis.com`, which serves the fonts) are allowed on student devices.
   If the fonts are blocked, the site still works with fallback fonts.
 - **Deprecation warnings.** GitHub periodically retires old versions of actions
-  such as `actions/checkout@v4`. If the Actions log warns about one, raise the
+  such as `actions/checkout@v7`. If the Actions log warns about one, raise the
   version number in `deploy.yml`.
 
 ### Optional: your own domain
