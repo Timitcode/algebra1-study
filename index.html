@@ -48,6 +48,26 @@
           </figure>
         </div>
 
+        <div class="class-bar panel">
+          <form id="joinForm" autocomplete="off">
+            <div>
+              <h2>Playing with a class?</h2>
+              <p class="best">
+                Enter your teacher's code to join the leaderboard. Classmates will see your
+                nickname, so don't use your real name.
+              </p>
+            </div>
+            <label>Class code <input id="joinCode" required maxlength="12" size="10" /></label>
+            <label>Nickname <input id="joinNick" required maxlength="16" size="14" /></label>
+            <button class="btn" type="submit" id="joinBtn">Join class</button>
+          </form>
+          <div id="classInfo" hidden>
+            <span>Playing as <b id="classNick"></b> in <b id="className"></b></span>
+            <button type="button" class="link" id="leaveBtn">Leave class</button>
+          </div>
+          <p class="hint" id="classMsg" role="alert"></p>
+        </div>
+
         <form id="setup" novalidate>
           <fieldset>
             <legend>1. Choose a chapter</legend>
@@ -132,6 +152,11 @@
             and Enter to continue.
           </p>
         </form>
+
+        <div class="class-board panel" id="classBoard" hidden>
+          <h2 id="boardTitle"></h2>
+          <div class="tablewrap" id="boardBox" aria-live="polite"></div>
+        </div>
       </section>
 
       <!-- QUIZ -->
@@ -201,6 +226,14 @@
             <span class="lab">Average answer</span><span class="val" id="sAvg">0.0s</span
             ><span class="sub" id="sAvgSub">per question</span>
           </div>
+        </div>
+        <div class="class-board panel" id="endClass" hidden>
+          <h2 id="endTitle"></h2>
+          <p class="best">
+            <span id="endMsg" role="status"></span>
+            <button type="button" class="link" id="endRetry" hidden>Try again</button>
+          </p>
+          <div class="tablewrap" id="endBoard"></div>
         </div>
         <div class="end-grid">
           <div class="breakdown panel">

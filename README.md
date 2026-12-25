@@ -5,8 +5,9 @@ review (1.1–5.2) or a mixed review, then answer timed questions with new numbe
 every round, including word problems, graphs and number lines, with a worked
 explanation for every answer.
 
-It's a static website: plain HTML, CSS and JavaScript modules. No framework,
-no bundler, no server and no student data.
+It's a static website: plain HTML, CSS and JavaScript modules, with no framework
+and no bundler. Students can optionally join a class leaderboard with a class code
+and a nickname, stored in a Supabase database (no real names or emails).
 
 ## Quick start
 
@@ -27,8 +28,10 @@ src/engine/           randomness, math, formatting, answer choices (pure functio
 src/render/           graphs, number lines, tables as SVG/HTML strings (pure functions)
 src/chapters/         question generators, one file per chapter; index.js lists them
 src/ui/               start screen, quiz loop, results (the only code that touches the page)
+src/online/           calls to the leaderboard database
 src/styles/main.css   all styles
 tests/                unit tests and property tests (node --test)
+supabase/setup.sql    database tables, security rules and functions
 scripts/              dev server and build script
 .github/workflows/    CI/CD: test every push, deploy main to GitHub Pages
 prototype/            the original single-file version, for reference
@@ -40,6 +43,11 @@ docs/                 the learning guide
 Every push to `main` runs the checks and, if they pass, publishes `dist/` to
 GitHub Pages. One-time setup: **Settings → Pages → Source: GitHub Actions**.
 See [docs/05-deploying.md](docs/05-deploying.md).
+
+## Leaderboard database
+
+Run `supabase/setup.sql` once in the Supabase SQL Editor, then create a class.
+See [docs/08-the-class-leaderboard.md](docs/08-the-class-leaderboard.md).
 
 ## Learning guide
 

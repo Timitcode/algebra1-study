@@ -14,6 +14,8 @@ const browserGlobals = {
   setTimeout: 'readonly',
   clearTimeout: 'readonly',
   console: 'readonly',
+  fetch: 'readonly',
+  AbortSignal: 'readonly',
 };
 const nodeGlobals = { process: 'readonly', console: 'readonly', URL: 'readonly' };
 
